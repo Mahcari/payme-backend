@@ -5,6 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Dao } from './entities/dao.entity';
 import { PayrollEvent } from './entities/payroll-event.entity';
 import { IndexerService } from './indexer/indexer.service';
+import { PayrollEventIdentity1796818800000 } from './migrations/1796818800000-payroll-event-identity';
 
 @Module({
 	imports: [
@@ -17,6 +18,8 @@ import { IndexerService } from './indexer/indexer.service';
 				url: configService.get<string>('DATABASE_URL'),
 				autoLoadEntities: true,
 				synchronize: false,
+				migrations: [PayrollEventIdentity1796818800000],
+				migrationsRun: true,
 			}),
 		}),
 		TypeOrmModule.forFeature([Dao, PayrollEvent]),

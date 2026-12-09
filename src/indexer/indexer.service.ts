@@ -57,19 +57,23 @@ export class IndexerService {
   }
 
   private async processEvent(event: rpc.Api.EventResponse, dao: Dao) {
-    const exists = await this.eventRepo.findOneBy({ txHash: event.txHash });
-    if (exists) return;
-
-    this.logger.log(`Indexing new event: ${event.txHash}`);
-
-    const newEvent = this.eventRepo.create({
+    const newEvent = {
+      eventId: event.id,
       txHash: event.txHash,
       ledger: event.ledger,
       eventType: event.type,
       data: event.value ? scValToNative(event.value) : null,
-      dao: dao,
-    });
+      dao,
+    };
 
-    await this.eventRepo.save(newEvent);
+    await this.eventRepo
+      .createQueryBuilder()
+      .insert()
+      .into(PayrollEvent)
+      .values(newEvent)
+      .orIgnore()
+      .execute();
+
+    this.logger.log(`Processed event: ${event.id}`);
   }
 }

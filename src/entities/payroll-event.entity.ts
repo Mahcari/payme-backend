@@ -7,6 +7,9 @@ export class PayrollEvent {
   id!: string;
 
   @Index({ unique: true })
+  @Column({ name: 'event_id', type: 'varchar', length: 128 })
+  eventId!: string;
+
   @Column({ type: 'varchar', length: 128 })
   txHash!: string;
 
